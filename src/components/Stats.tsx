@@ -1,10 +1,10 @@
 import Avatar from "./Avatar.tsx";
 import {useDispatch, useSelector} from "react-redux";
-import type {IcqInterface} from "../utils/constants.ts";
-import {changeStats} from "../actions/icqActions.ts";
+import {changeStats} from "../features/stats/statsSlice.ts";
+import type {RootState} from "../app/store.ts";
 
 const Stats = () => {
-    const {user, stats} = useSelector((state: IcqInterface) => state);
+    const {user, stats} = useSelector((state: RootState) => state);
     const dispatch = useDispatch();
 
     return (
@@ -16,17 +16,17 @@ const Stats = () => {
             <div className={'stats'}>
                 <div
                     onClick={() =>
-                        dispatch(changeStats("followers", 1))}
+                        dispatch(changeStats({statsType: "followers", sum: +1}))}
                     onContextMenu={(e) => {
                         e.preventDefault();
-                        dispatch(changeStats("followers", -1))
+                        dispatch(changeStats({statsType: "followers", sum: -1}))
                     }}>Followers: {stats.followers}</div>
                 <div
                     onClick={() =>
-                        dispatch(changeStats("following", 1))}
+                        dispatch(changeStats({statsType: "following", sum: +1}))}
                     onContextMenu={(e) => {
                         e.preventDefault();
-                        dispatch(changeStats("following", -1))
+                        dispatch(changeStats({statsType: "following", sum: -1}))
                     }}>Following: {stats.following}</div>
             </div>
         </div>

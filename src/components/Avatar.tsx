@@ -1,14 +1,14 @@
 import {useDispatch, useSelector} from "react-redux";
-import type {IcqInterface, UserInterface} from "../utils/constants.ts";
-import {changeAvatar} from "../actions/icqActions.ts";
+import {changeAvatar} from "../features/user/userSlice.ts";
+import type {AppDispatch, RootState} from "../app/store.ts";
 
 interface Props {
     size?: string
 }
 
 const Avatar = ({size}: Props) => {
-    const {name, avatar} = useSelector<IcqInterface>(state => state.user) as UserInterface;
-    const dispatch = useDispatch();
+    const {name, avatar} = useSelector((state:RootState) => state.user) ;
+    const dispatch = useDispatch<AppDispatch>();
 
     return (
         <img
